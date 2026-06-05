@@ -2,7 +2,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/utils/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    console.error("GET /api/activities error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const activities = await prisma.activityUpdate.findMany({
       orderBy: {
@@ -19,6 +26,11 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!process.env.DATABASE_URL) {
+    console.error("POST /api/activities error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const body = await req.json();
     const { profileId, profileName, type, message, details } = body;
@@ -45,3 +57,4 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Failed to create activity log" }, { status: 500 });
   }
 }
+

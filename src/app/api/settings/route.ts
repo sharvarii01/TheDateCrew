@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+export const dynamic = "force-dynamic";
+
 // Helper to read and parse the .env file
 function getEnvVariables() {
   const envPath = path.resolve(process.cwd(), ".env");

@@ -2,7 +2,14 @@
 import { NextResponse } from "next/server";
 import { prisma, parseProfile } from "@/utils/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    console.error("GET /api/customers error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const profiles = await prisma.customerProfile.findMany({
       include: {
@@ -22,6 +29,11 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!process.env.DATABASE_URL) {
+    console.error("POST /api/customers error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const body = await req.json();
     const {
