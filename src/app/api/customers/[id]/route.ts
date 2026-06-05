@@ -2,10 +2,17 @@
 import { NextResponse } from "next/server";
 import { prisma, parseProfile } from "@/utils/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!process.env.DATABASE_URL) {
+    console.error("GET /api/customers/[id] error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const { id } = await params;
     const profile = await prisma.customerProfile.findUnique({
@@ -28,6 +35,11 @@ export async function PATCH(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!process.env.DATABASE_URL) {
+    console.error("PATCH /api/customers/[id] error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const { id } = await params;
     const body = await req.json();
@@ -78,6 +90,11 @@ export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!process.env.DATABASE_URL) {
+    console.error("DELETE /api/customers/[id] error: DATABASE_URL is not set");
+    return NextResponse.json({ error: "Database connection string is missing." }, { status: 500 });
+  }
+
   try {
     const { id } = await params;
     
