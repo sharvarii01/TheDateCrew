@@ -58,9 +58,6 @@ npx prisma db seed
 ### 5. Run Development Server
 ```bash
 npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
-
 ---
 
 ## 🌐 Vercel Production Deployment
