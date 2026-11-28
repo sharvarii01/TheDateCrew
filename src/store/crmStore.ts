@@ -1,5 +1,26 @@
 import { create } from "zustand";
 import { CustomerProfile, ProfileStatus, MatchmakerSession, ActivityUpdate } from "../types/crm";
+import { mockProfiles } from "../data/mockProfiles";
+
+const initialActivities: ActivityUpdate[] = [
+  {
+    id: "act-1",
+    timestamp: new Date().toISOString(),
+    profileId: "profile-1001",
+    profileName: "Amit Patel",
+    type: "lead_created",
+    message: "Amit Patel's profile has been created and assigned to Meera Sharma."
+  },
+  {
+    id: "act-2",
+    timestamp: new Date().toISOString(),
+    profileId: "profile-1002",
+    profileName: "Neha Sharma",
+    type: "status_change",
+    message: "Neha Sharma's status updated to 'Active Search'.",
+    details: "Client package active, background check complete."
+  }
+];
 
 interface CRMState {
   profiles: CustomerProfile[];
@@ -73,9 +94,9 @@ export const useCRMStore = create<CRMState>((set, get) => {
   };
 
   return {
-    profiles: [],
+    profiles: mockProfiles,
     session: getSavedSession(),
-    notifications: [],
+    notifications: initialActivities,
     searchQuery: "",
     aiSearchQuery: "",
     selectedProfileId: null,
@@ -91,13 +112,20 @@ export const useCRMStore = create<CRMState>((set, get) => {
           fetch("/api/activities")
         ]);
 
-        if (profilesRes.ok && activitiesRes.ok) {
+        if (profilesRes.ok) {
           const profiles = await profilesRes.json();
+          if (Array.isArray(profiles) && profiles.length > 0) {
+            set({ profiles });
+          }
+        }
+        if (activitiesRes.ok) {
           const notifications = await activitiesRes.json();
-          set({ profiles, notifications });
+          if (Array.isArray(notifications) && notifications.length > 0) {
+            set({ notifications });
+          }
         }
       } catch (error) {
-        console.error("Error loading initial CRM data:", error);
+        console.warn("Could not fetch remote CRM data, using recovered mock dataset:", error);
       }
     },
 

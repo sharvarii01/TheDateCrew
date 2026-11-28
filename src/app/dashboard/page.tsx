@@ -41,7 +41,7 @@ export default function DashboardHome() {
   const activeMatches = profiles.filter((p) => p.status === "Matched" || p.status === "Active Search").length;
   const successfulMatches = profiles.filter((p) => p.status === "Engaged" || p.status === "Married").length;
   const pendingReviews = profiles.filter((p) => p.status === "New Lead" || p.status === "Verification Pending").length;
-  const conversionRate = ((successfulMatches / totalClients) * 100).toFixed(1);
+  const conversionRate = totalClients > 0 ? ((successfulMatches / totalClients) * 100).toFixed(1) : "0.0";
 
   // Compute monthly revenue: mock average subscription (e.g. 50,000 INR per active client, let's make it a nice Indian B2B format)
   // Let's compute ₹ 12.4 Lakhs as static/dynamic value based on verified clients
